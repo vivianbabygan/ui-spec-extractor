@@ -1,0 +1,212 @@
+{
+  "title": "Acme 控制台 UI 规范",
+  "mode": "rnd-handoff",
+  "overview": {
+    "analysis_object": "Acme Web 控制台首页与用户管理流程",
+    "sources": [
+      "Figma: https://figma.example.com/file/abc",
+      "Website: https://acme.example.com",
+      "Image: dashboard-home.png"
+    ],
+    "scope": "首页、导航、列表、筛选、创建用户弹窗",
+    "output_note": "面向研发交付，优先描述可开发规则"
+  },
+  "evidence": {
+    "observed": [
+      "顶部导航包含工作区切换、搜索、通知和个人菜单",
+      "列表页包含搜索、状态筛选、批量操作入口"
+    ],
+    "inferred": [
+      "创建用户弹窗提交后应有成功反馈与列表刷新",
+      "筛选条件在分页切换时应被保留"
+    ],
+    "pending": [
+      "按钮 hover 色值未在静态截图中准确确认",
+      "表单错误提示触发时机待通过原型验证"
+    ]
+  },
+  "information_architecture": {
+    "pages": [
+      {
+        "name": "首页",
+        "role": "工作台概览",
+        "entry": "登录后默认进入",
+        "notes": "含关键指标卡片"
+      },
+      {
+        "name": "用户管理",
+        "role": "查看与创建用户",
+        "entry": "左侧导航",
+        "notes": "列表 + 弹窗表单"
+      }
+    ],
+    "navigation": [
+      "一级导航采用左侧栏",
+      "二级操作主要在页面头部与列表工具栏中出现"
+    ],
+    "task_flows": [
+      "进入用户管理 -> 搜索或筛选 -> 打开创建用户弹窗 -> 提交 -> 返回列表"
+    ]
+  },
+  "layout": {
+    "page_skeleton": [
+      "整体为左侧导航 + 顶部栏 + 主内容区",
+      "列表页采用页面标题区、筛选工具区、表格区三段结构"
+    ],
+    "grid": [
+      "主内容区最大宽度不固定，更接近后台控制台流式布局"
+    ],
+    "spacing": [
+      "主区模块间距约为 24px",
+      "卡片内部常见垂直间距约为 16px"
+    ]
+  },
+  "visual": {
+    "colors": [
+      {
+        "token": "color-primary",
+        "usage": "主按钮、选中态",
+        "value": "#4F46E5",
+        "evidence_status": "已观察"
+      }
+    ],
+    "typography": [
+      {
+        "token": "font-body-md",
+        "usage": "正文与表格主文本",
+        "value": "14px / 20px / medium",
+        "evidence_status": "推断"
+      }
+    ],
+    "surfaces": [
+      {
+        "token": "surface-card",
+        "usage": "卡片背景",
+        "value": "白底 + 细描边 + 轻阴影",
+        "evidence_status": "已观察"
+      }
+    ],
+    "icons": [
+      "图标为简洁线性风格，常用于导航、筛选和状态提示"
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "role": "主 CTA",
+      "structure": [
+        "文本",
+        "可选左图标"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "disabled",
+        "loading"
+      ],
+      "rules": [
+        "同一区域只保留一个主按钮",
+        "loading 时按钮宽度不应跳变"
+      ],
+      "reusability": "高",
+      "evidence_status": "已观察"
+    },
+    {
+      "name": "Filter Bar",
+      "role": "列表筛选与快捷操作",
+      "structure": [
+        "搜索框",
+        "状态筛选",
+        "批量操作"
+      ],
+      "states": [
+        "default",
+        "filled"
+      ],
+      "rules": [
+        "筛选变化后应刷新列表并保留当前条件"
+      ],
+      "reusability": "中",
+      "evidence_status": "推断"
+    }
+  ],
+  "interactions": [
+    {
+      "name": "创建用户提交",
+      "trigger": "点击弹窗底部提交按钮",
+      "feedback": "按钮 loading，成功后弹窗关闭并刷新列表",
+      "rules": [
+        "字段校验失败时聚焦首个错误项",
+        "提交期间需避免重复点击"
+      ],
+      "evidence_status": "推断"
+    }
+  ],
+  "responsive": [
+    "桌面端为主要场景，窄屏时筛选栏应换行或折叠"
+  ],
+  "accessibility": [
+    "主要图标按钮需要提供可访问名称",
+    "状态标签不能只依赖颜色区分"
+  ],
+  "design_tokens": {
+    "color": [
+      {
+        "token": "color-primary",
+        "value": "#4F46E5",
+        "usage": "主按钮与选中态",
+        "evidence_status": "已观察"
+      }
+    ],
+    "spacing": [
+      {
+        "token": "space-16",
+        "value": "16px",
+        "usage": "卡片内间距",
+        "evidence_status": "推断"
+      }
+    ],
+    "radius": [
+      {
+        "token": "radius-md",
+        "value": "8px",
+        "usage": "按钮、输入框、卡片",
+        "evidence_status": "推断"
+      }
+    ],
+    "shadow": [
+      {
+        "token": "shadow-sm",
+        "value": "0 1px 2px rgba(0,0,0,0.08)",
+        "usage": "卡片",
+        "evidence_status": "推断"
+      }
+    ],
+    "typography": [
+      {
+        "token": "font-body-md",
+        "value": "14px / 20px / medium",
+        "usage": "正文",
+        "evidence_status": "推断"
+      }
+    ]
+  },
+  "comparison": {
+    "benchmarks": [],
+    "borrow": [],
+    "avoid": [],
+    "differentiation": []
+  },
+  "handoff": {
+    "engineering_notes": [
+      "筛选条件建议与 URL query 同步，便于刷新后状态恢复",
+      "表格批量操作需显式区分选中前与选中后状态"
+    ],
+    "handoff_checklist": [
+      "是否补齐表单错误态",
+      "是否补齐 loading / empty / error 三类状态",
+      "是否补齐按钮和输入框尺寸约束"
+    ]
+  }
+}
